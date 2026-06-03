@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#cc2b24">
+<title>Модуль 1 — Документация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Roboto',-apple-system,sans-serif;color:#333;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+/* === HEADER (РЕД ОС) === */
+.header{background:#1b1b1b;padding:0;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1340px;margin:0 auto;padding:0 50px;display:flex;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:0;margin-right:auto;flex-shrink:0}
+.logo-icon{display:flex;flex-direction:column;gap:2px;margin-right:6px}
+.logo-row{display:flex;gap:2px}
+.logo-sq{width:13px;height:13px;border-radius:1.5px}
+.sq-red{background:#cc2b24}
+.sq-dim{background:#cc2b24;opacity:0.35}
+.logo-text{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1}
+.logo-text .red{color:#cc2b24}
+nav{display:flex;gap:0;align-items:center;margin-left:40px}
+nav>a{padding:26px 16px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.9);text-transform:uppercase;letter-spacing:0.5px;transition:color 0.15s;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+nav>a:hover{color:#fff}
+nav>a .dd{display:inline-block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid rgba(255,255,255,0.45);margin-top:1px}
+.header-search{margin-left:24px;flex-shrink:0;cursor:pointer;opacity:0.55;transition:opacity 0.15s}
+.header-search:hover{opacity:1}
+
+/* === HERO (РЕД ОС) === */
+.page-hero{background:#1b1b1b;padding:24px 0 65px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;right:60px;top:10px;width:220px;height:220px;background-image:radial-gradient(circle,rgba(255,255,255,0.06) 1.2px,transparent 1.2px);background-size:14px 14px;pointer-events:none}
+.page-hero-inner{max-width:1340px;margin:0 auto;padding:0 50px}
+.page-hero .breadcrumbs{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:32px}
+.page-hero .breadcrumbs a{color:rgba(255,255,255,0.45);transition:color 0.2s}
+.page-hero .breadcrumbs a:hover{color:rgba(255,255,255,0.75)}
+.page-hero .breadcrumbs .sep{margin:0 10px;color:rgba(255,255,255,0.25)}
+.page-hero h1{font-size:46px;font-weight:700;color:#fff;line-height:1.15;position:relative}
+.page-hero h1::before{content:'';display:block;width:30px;height:30px;margin-bottom:20px;background:linear-gradient(#cc2b24,#cc2b24) 0 0/11px 11px no-repeat,linear-gradient(#cc2b24,#cc2b24) 14px 0/11px 11px no-repeat,linear-gradient(rgba(255,255,255,0.15),rgba(255,255,255,0.15)) 0 14px/11px 11px no-repeat,linear-gradient(rgba(255,255,255,0.15),rgba(255,255,255,0.15)) 14px 14px/11px 11px no-repeat}
+.page-hero .subtitle{color:rgba(255,255,255,0.5);font-size:15px;margin-top:12px;line-height:1.7}
+.page-hero .tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.page-hero .tag{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);padding:4px 14px;border-radius:16px;font-size:12px;font-weight:500}
+
+/* === MAIN === */
+.main{max-width:1340px;margin:0 auto;padding:40px 50px 80px}
+
+/* === GUIDE CONTENT === */
+.main h1{font-size:28px;margin:30px 0 10px;color:#cc2b24}
+.main h2{font-size:22px;margin:28px 0 8px;color:#333;border-bottom:2px solid #cc2b24;padding-bottom:6px}
+.main h3{font-size:17px;margin:20px 0 6px;color:#555}
+.main p{margin:6px 0 10px;font-size:15px}
+pre{background:#1b1b1b;color:#e0e0e0;padding:14px 16px;border-radius:6px;font-size:13px;line-height:1.7;overflow-x:auto;margin:8px 0 14px;white-space:pre-wrap;word-break:break-all;font-family:'JetBrains Mono',monospace}
+pre .c{color:#888;font-style:italic}
+pre .h{color:#cc2b24;font-weight:600}
+pre .g{color:#4caf50}
+.dev{display:inline-block;background:#cc2b24;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px 4px 0 0;margin-bottom:-2px;font-family:'Roboto',sans-serif}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#bf360c}
+.info{background:#e3f2fd;border-left:4px solid #1565c0;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#0d47a1}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#1b5e20}
+.main table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+.main th{background:#eee;text-align:left;padding:8px 10px;font-weight:600;border:1px solid #ddd}
+.main td{padding:7px 10px;border:1px solid #ddd}
+code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:13px;color:#cc2b24;font-family:'JetBrains Mono',monospace}
+.step{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.step-num{display:inline-block;background:#cc2b24;color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;font-size:15px;margin-right:8px}
+hr{border:none;border-top:1px solid #ddd;margin:30px 0}
+
+/* === FOOTER (РЕД ОС) === */
+.footer{background:#1b1b1b;color:#fff;padding:50px 50px 30px}
+.footer-inner{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:250px 1fr 1fr 1fr;gap:40px}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;transition:background 0.2s}
+.footer-social a:hover{background:#cc2b24}
+.footer-col h4{font-size:14px;font-weight:500;margin-bottom:14px;color:rgba(255,255,255,0.9)}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,0.5);transition:color 0.2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{max-width:1340px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,0.4)}
+.footer-contacts{text-align:right;line-height:1.8}
+.footer-contacts a{color:rgba(255,255,255,0.6)}
+.footer-contacts a:hover{color:#fff}
+
+@media(max-width:900px){
+  .header-inner{padding:0 20px}nav{display:none}
+  .page-hero{padding:20px 0 40px}.page-hero-inner{padding:0 20px}.page-hero h1{font-size:28px}
+  .main{padding:30px 20px}.footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <div class="logo-row"><div class="logo-sq sq-red"></div><div class="logo-sq sq-dim"></div></div>
+        <div class="logo-row"><div class="logo-sq sq-dim"></div><div class="logo-sq sq-dim" style="opacity:0.15"></div></div>
+      </div>
+      <div class="logo-text"><span class="red">РЕД</span>ОС</div>
+    </a>
+    <nav>
+      <a>ПРОДУКТЫ <span class="dd"></span></a>
+      <a>ТЕХПОДДЕРЖКА <span class="dd"></span></a>
+      <a>КОНСАЛТИНГ</a>
+      <a>ОБУЧЕНИЕ <span class="dd"></span></a>
+      <a>СОВМЕСТИМОСТЬ</a>
+      <a>ПАРТНЕРАМ <span class="dd"></span></a>
+      <a>КОМПАНИЯ <span class="dd"></span></a>
+    </nav>
+    <svg class="header-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumbs">
+      <a href="#">Главная</a><span class="sep">|</span>
+      <a href="#">Продукты</a><span class="sep">|</span>
+      Документация
+    </div>
+    <h1>Модуль 1</h1>
+    <p class="subtitle">Пошаговая настройка: ISP → HQ-RTR → HQ-SRV → HQ-CLI → BR-RTR → GRE → OSPF → BR-SRV → DNS → Часовой пояс</p>
+    <div class="tags">
+      <span class="tag">sirius-exam.org</span>
+      <span class="tag">РЕД ОС 8</span>
+      <span class="tag">Eltex ESR</span>
+      <span class="tag">Proxmox VE</span>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+<div class="wrap">
+
+<h1>Модуль 1 — Полное руководство</h1>
+<p>Стенд: <b>examsrv</b> · Домен: <b>sirius-exam.org</b> · Все интерфейсы и имена подключений подставлены под наш стенд.</p>
+
+<hr>
+
+<h2>Карта интерфейсов нашего стенда</h2>
+<table>
+<tr><th>Устройство</th><th>Интерфейс</th><th>nmcli имя / bridge</th><th>IP</th><th>Куда</th></tr>
+<tr><td>ISP</td><td>enp7s1</td><td>Проводное подключение 1</td><td>DHCP</td><td>Интернет</td></tr>
+<tr><td>ISP</td><td>enp7s2</td><td>Проводное подключение 2</td><td>172.16.1.1/28</td><td>→ HQ-RTR</td></tr>
+<tr><td>ISP</td><td>enp7s3</td><td>Проводное подключение 3</td><td>172.16.2.1/28</td><td>→ BR-RTR</td></tr>
+<tr><td>HQ-RTR</td><td>gi1/0/2</td><td>vmbr1026</td><td>172.16.1.2/28</td><td>→ ISP</td></tr>
+<tr><td>HQ-RTR</td><td>gi1/0/3</td><td>vmbr1028</td><td>192.168.100.1/27</td><td>→ HQ-SRV</td></tr>
+<tr><td>HQ-RTR</td><td>gi1/0/4</td><td>vmbr1029</td><td>192.168.200.1/27</td><td>→ HQ-CLI</td></tr>
+<tr><td>BR-RTR</td><td>gi1/0/2</td><td>vmbr1027</td><td>172.16.2.2/28</td><td>→ ISP</td></tr>
+<tr><td>BR-RTR</td><td>gi1/0/3</td><td>vmbr1030</td><td>192.168.255.1/28</td><td>→ BR-SRV</td></tr>
+<tr><td>HQ-SRV</td><td>enp7s1</td><td>Проводное подключение 1</td><td>192.168.100.2/27</td><td>LAN HQ</td></tr>
+<tr><td>HQ-CLI</td><td>enp7s1</td><td>Проводное подключение 1</td><td>DHCP</td><td>LAN HQ</td></tr>
+<tr><td>BR-SRV</td><td>enp7s1</td><td>Проводное подключение 1</td><td>192.168.255.2/28</td><td>LAN BR</td></tr>
+</table>
+
+<hr>
+
+<!-- ====== 1. ISP ====== -->
+<div class="step">
+<h2><span class="step-num">1</span> ISP</h2>
+<p>Имя, интерфейсы, ip_forward, NAT</p>
+
+<h3>1.1 Имя хоста</h3>
+<span class="dev">ISP</span>
+<pre>hostnamectl set-hostname isp.sirius-exam.org
+exec bash</pre>
+
+<h3>1.2 Интернет-интерфейс (DHCP) — enp7s1</h3>
+<span class="dev">ISP</span>
+<pre><span class="c"># Проверяем — обычно уже работает</span>
+ping -c2 8.8.8.8
+
+<span class="c"># Если нет:</span>
+nmcli con mod "Проводное подключение 1" ipv4.method auto
+nmcli con up "Проводное подключение 1"</pre>
+
+<h3>1.3 Интерфейс к HQ-RTR — enp7s2 (172.16.1.1/28)</h3>
+<span class="dev">ISP</span>
+<pre>nmcli con mod "Проводное подключение 2" ipv4.addresses 172.16.1.1/28 ipv4.method manual
+nmcli con up "Проводное подключение 2"</pre>
+
+<h3>1.4 Интерфейс к BR-RTR — enp7s3 (172.16.2.1/28)</h3>
+<span class="dev">ISP</span>
+<pre>nmcli con mod "Проводное подключение 3" ipv4.addresses 172.16.2.1/28 ipv4.method manual
+nmcli con up "Проводное подключение 3"</pre>
+
+<div class="warn">⚠ НЕ указывай gateway на ISP — он сам является шлюзом!</div>
+
+<h3>1.5 IP Forwarding + NAT</h3>
+<span class="dev">ISP</span>
+<pre>echo "net.ipv4.ip_forward = 1" >> /etc/sysctl.conf
+sysctl -p
+
+dnf install iptables-services
+
+systemctl enable --now iptables
+
+iptables -t nat -A POSTROUTING -s 172.16.1.0/28 -o enp7s1 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 172.16.2.0/28 -o enp7s1 -j MASQUERADE
+
+<span class="c"># Удаляем дефолтные блокирующие правила</span>
+iptables -D FORWARD 1
+iptables -D INPUT 5
+
+<span class="c"># Сохраняем — правила переживут перезагрузку</span>
+iptables-save > /etc/sysconfig/iptables</pre>
+
+<div class="info">ℹ iptables-services сохраняет правила в /etc/sysconfig/iptables и автоматически восстанавливает при загрузке. rc.local не нужен.</div>
+
+<div class="ok">✅ Проверка: ping 8.8.8.8 → ответ · iptables -t nat -L -v -n → два правила MASQUERADE</div>
+</div>
+
+<!-- ====== 2. HQ-RTR ====== -->
+<div class="step">
+<h2><span class="step-num">2</span> HQ-RTR (Eltex ESR)</h2>
+<p>IP, пользователь, NAT, DHCP</p>
+
+<h3>2.1 Имя, IP, маршрут</h3>
+<span class="dev">HQ-RTR</span>
+<pre>configure
+
+hostname hq-rtr
+domain sirius-exam.org
+
+<span class="c"># gi1/0/2 → ISP</span>
+interface gigabitethernet 1/0/2
+  ip firewall disable
+  ip address 172.16.1.2/28
+exit
+
+<span class="c"># gi1/0/3 → HQ-SRV</span>
+interface gigabitethernet 1/0/3
+  ip firewall disable
+  ip address 192.168.100.1/27
+exit
+
+<span class="c"># gi1/0/4 → HQ-CLI</span>
+interface gigabitethernet 1/0/4
+  ip firewall disable
+  ip address 192.168.200.1/27
+exit
+
+ip route 0.0.0.0/0 172.16.1.1</pre>
+
+<div class="warn">⚠ hostname и domain — ДВЕ отдельные команды! Не пиши hostname hq-rtr.sirius-exam.org одной строкой.</div>
+
+<h3>2.2 Пользователь net_admin</h3>
+<span class="dev">HQ-RTR</span>
+<pre>username net_admin
+  password P@ssw0rd
+  privilege 15
+exit
+
+ip ssh server</pre>
+
+<h3>2.3 NAT (Source NAT)</h3>
+<span class="dev">HQ-RTR</span>
+<pre>security zone UNTRUST
+exit
+security zone TRUST
+exit
+
+interface gigabitethernet 1/0/2
+  security zone UNTRUST
+exit
+interface gigabitethernet 1/0/3
+  security zone TRUST
+exit
+interface gigabitethernet 1/0/4
+  security zone TRUST
+exit
+
+object-group network LOCAL_NET
+  ip address-range 192.168.100.1-192.168.100.30
+  ip address-range 192.168.200.1-192.168.200.30
+exit
+
+security zone-pair TRUST UNTRUST
+  rule 1
+    match source-address object-group network LOCAL_NET
+    action permit
+    enable
+  exit
+exit
+
+nat source
+  pool WAN_ADDRESS
+    ip address-range 172.16.1.2
+  exit
+  ruleset SNAT
+    to zone UNTRUST
+    rule 1
+      match source-address object-group network LOCAL_NET
+      action source-nat pool WAN_ADDRESS
+      enable
+    exit
+  exit
+exit</pre>
+
+<h3>2.4 DHCP для HQ-CLI</h3>
+<span class="dev">HQ-RTR</span>
+<pre>ip dhcp-server pool HQ-CLI-POOL
+  network 192.168.200.0/27
+  address-range 192.168.200.2-192.168.200.30
+  excluded-address-range 192.168.200.1
+  default-router 192.168.200.1
+  dns-server 192.168.100.2
+  domain-name sirius-exam.org
+exit
+
+<span class="c"># Включение сервера — просто Enter после команды</span>
+ip dhcp-server</pre>
+
+<div class="warn">⚠ ip dhcp-server (Enter) — включает сервер. Команда enable НЕ существует внутри пула!<br>
+⚠ address-range ОБЯЗАТЕЛЕН. Без него пул создаётся, но адреса не выдаются.<br>
+⚠ excluded-address-range — исключает адрес роутера из выдачи.</div>
+
+<h3>2.5 Сохраняем</h3>
+<span class="dev">HQ-RTR</span>
+<pre>end
+commit
+confirm</pre>
+
+<div class="ok">✅ Проверка: ping 172.16.1.1 → ISP · ping 8.8.8.8 → интернет</div>
+</div>
+
+<!-- ====== 3. HQ-SRV ====== -->
+<div class="step">
+<h2><span class="step-num">3</span> HQ-SRV</h2>
+<p>IP, sshuser (UID 2026), SSH на порту 2026</p>
+
+<h3>3.1 Имя и IP</h3>
+<span class="dev">HQ-SRV</span>
+<pre>hostnamectl set-hostname hq-srv.sirius-exam.org
+exec bash
+
+nmcli con mod "Проводное подключение 1" \
+  ipv4.method manual \
+  ipv4.addresses 192.168.100.2/27 \
+  ipv4.gateway 192.168.100.1 \
+  ipv4.dns "192.168.100.2 77.88.8.7"
+nmcli con up "Проводное подключение 1"
+
+<span class="c"># Временный DNS (потом поменяем на себя)</span>
+rm -f /etc/resolv.conf
+echo "nameserver 192.168.100.2" > /etc/resolv.conf</pre>
+
+<h3>3.2 Пользователь sshuser</h3>
+<span class="dev">HQ-SRV</span>
+<pre>useradd -m -s /bin/bash -u 2026 -U sshuser
+passwd sshuser
+<span class="c"># Вводим: P@ssw0rd (предупреждение — игнорируй)</span>
+
+echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers</pre>
+
+<h3>3.3 SSH (порт 2026) — через nano</h3>
+<span class="dev">HQ-SRV</span>
+<pre><span class="c"># Создаём баннер</span>
+echo "Authorized access only" > /etc/ssh/banner
+
+<span class="c"># Открываем конфиг</span>
+nano /etc/ssh/sshd_config</pre>
+
+<p>В файле найди и измени (Ctrl+W для поиска):</p>
+<pre><span class="c"># Было:                      Стало:</span>
+#Port 22                  →  Port 2026
+#MaxAuthTries 6           →  MaxAuthTries 2
+#Banner none              →  Banner /etc/ssh/banner</pre>
+<p>В самый конец файла допиши строку:</p>
+<pre>AllowUsers sshuser</pre>
+<p>Сохрани: <b>Ctrl+O → Enter → Ctrl+X</b></p>
+
+<h3>3.4 SELinux — разрешаем порт 2026</h3>
+<span class="dev">HQ-SRV</span>
+<pre><span class="c"># Вариант 1: через semanage</span>
+dnf install policycoreutils-python-utils -y
+semanage port -a -t ssh_port_t -p tcp 2026
+
+<span class="c"># Вариант 2 (если semanage не работает): отключить SELinux навсегда</span>
+nano /etc/selinux/config
+<span class="c"># Меняем SELINUX=enforcing на:</span>
+<span class="c"># SELINUX=disabled</span>
+<span class="c"># Сохраняем и перезагружаем:</span>
+reboot</pre>
+
+<h3>3.5 Запуск SSH</h3>
+<span class="dev">HQ-SRV</span>
+<pre>systemctl restart sshd
+systemctl enable sshd
+systemctl status sshd
+<span class="c"># Ожидаем: active (running), port 2026</span>
+
+<span class="c"># Если failed:</span>
+sshd -t     <span class="c"># проверка конфига</span>
+sshd -d     <span class="c"># отладка</span></pre>
+
+<div class="ok">✅ ping 192.168.100.1 и ping 8.8.8.8 — оба отвечают</div>
+</div>
+
+<!-- ====== 4. HQ-CLI ====== -->
+<div class="step">
+<h2><span class="step-num">4</span> HQ-CLI</h2>
+<p>DHCP, браузер, SSH к серверам</p>
+
+<span class="dev">HQ-CLI</span>
+<pre>hostnamectl set-hostname hq-cli.sirius-exam.org
+exec bash
+
+<span class="c"># DHCP</span>
+nmcli con mod "Проводное подключение 1" ipv4.method auto
+nmcli con up "Проводное подключение 1"
+
+<span class="c"># Чиним DNS</span>
+rm -f /etc/resolv.conf
+echo "nameserver 192.168.100.2" > /etc/resolv.conf
+
+<span class="c"># Проверяем</span>
+ip a                       <span class="c"># 192.168.200.x</span>
+ping -c2 192.168.100.1     <span class="c"># HQ-RTR</span>
+ping -c2 192.168.100.2     <span class="c"># HQ-SRV</span>
+ping -c2 8.8.8.8           <span class="c"># Интернет</span>
+
+<span class="c"># SSH на HQ-SRV</span>
+ssh -p 2026 sshuser@192.168.100.2
+<span class="c"># → "Authorized access only", пароль P@ssw0rd</span></pre>
+
+<div class="info">ℹ Теперь открой браузер на HQ-CLI → ya.ru. Работает — дальше можно через SSH.</div>
+</div>
+
+<!-- ====== 5. BR-RTR ====== -->
+<div class="step">
+<h2><span class="step-num">5</span> BR-RTR (Eltex ESR)</h2>
+
+<span class="dev">BR-RTR</span>
+<pre>configure
+
+hostname br-rtr
+domain sirius-exam.org
+
+<span class="c"># gi1/0/2 → ISP</span>
+interface gigabitethernet 1/0/2
+  ip firewall disable
+  ip address 172.16.2.2/28
+exit
+
+<span class="c"># gi1/0/3 → BR-SRV</span>
+interface gigabitethernet 1/0/3
+  ip firewall disable
+  ip address 192.168.255.1/28
+exit
+
+ip route 0.0.0.0/0 172.16.2.1
+
+username net_admin
+  password P@ssw0rd
+  privilege 15
+exit
+
+ip ssh server
+
+<span class="c"># NAT</span>
+security zone UNTRUST
+exit
+security zone TRUST
+exit
+
+interface gigabitethernet 1/0/2
+  security zone UNTRUST
+exit
+interface gigabitethernet 1/0/3
+  security zone TRUST
+exit
+
+object-group network LOCAL_NET
+  ip address-range 192.168.255.1-192.168.255.14
+exit
+
+security zone-pair TRUST UNTRUST
+  rule 1
+    match source-address object-group network LOCAL_NET
+    action permit
+    enable
+  exit
+exit
+
+nat source
+  pool WAN_ADDRESS
+    ip address-range 172.16.2.2
+  exit
+  ruleset SNAT
+    to zone UNTRUST
+    rule 1
+      match source-address object-group network LOCAL_NET
+      action source-nat pool WAN_ADDRESS
+      enable
+    exit
+  exit
+exit
+
+end
+commit
+confirm</pre>
+
+<div class="ok">✅ ping 172.16.2.1 → ISP · ping 8.8.8.8 → интернет</div>
+</div>
+
+<!-- ====== 6. GRE ====== -->
+<div class="step">
+<h2><span class="step-num">6</span> GRE-туннель</h2>
+<p>HQ-RTR ↔ BR-RTR, сеть 10.10.10.0/28</p>
+
+<h3>HQ-RTR</h3>
+<span class="dev">HQ-RTR</span>
+<pre>configure
+
+tunnel gre 10
+  ttl 255
+  ip firewall disable
+  local address 172.16.1.2
+  remote address 172.16.2.2
+  ip address 10.10.10.1/28
+  enable
+exit
+
+end
+commit
+confirm</pre>
+
+<h3>BR-RTR</h3>
+<span class="dev">BR-RTR</span>
+<pre>configure
+
+tunnel gre 10
+  ttl 255
+  ip firewall disable
+  local address 172.16.2.2
+  remote address 172.16.1.2
+  ip address 10.10.10.2/28
+  enable
+exit
+
+end
+commit
+confirm</pre>
+
+<div class="warn">⚠ ttl 255 — КРИТИЧЕСКИ ВАЖНО! Без этого OSPF-пакеты (TTL=1) теряются внутри GRE.<br>
+⚠ ip firewall disable — без этого фаервол блокирует OSPF hello.</div>
+
+<div class="ok">✅ С HQ-RTR: ping 10.10.10.2 → ответ</div>
+</div>
+
+<!-- ====== 7. OSPF ====== -->
+<div class="step">
+<h2><span class="step-num">7</span> OSPF + аутентификация MD5</h2>
+
+<h3>HQ-RTR</h3>
+<span class="dev">HQ-RTR</span>
+<pre>configure
+
+key-chain auth_ospf
+  key 1
+    key-string ascii-text P@ssw0rd
+  exit
+exit
+
+router ospf 1
+  router-id 10.10.10.1
+  area 0.0.0.0
+    network 192.168.100.0/27
+    network 192.168.200.0/27
+    network 10.10.10.0/28
+    enable
+  exit
+  enable
+  redistribute connected
+exit
+
+tunnel gre 10
+  ip ospf instance 1
+  ip ospf area 0.0.0.0
+  ip ospf network point-to-point
+  ip ospf authentication key-chain auth_ospf
+  ip ospf authentication algorithm md5
+  ip ospf
+exit
+
+end
+commit
+confirm
+
+
+<h3>BR-RTR</h3>
+<span class="dev">BR-RTR</span>
+<pre>configure
+
+key-chain auth_ospf
+  key 1
+    key-string ascii-text P@ssw0rd
+  exit
+exit
+
+router ospf 1
+  router-id 10.10.10.2
+  area 0.0.0.0
+    network 192.168.255.0/28
+    network 10.10.10.0/28
+    enable
+  exit
+  enable
+  redistribute connected
+exit
+
+tunnel gre 10
+  ip ospf instance 1
+  ip ospf area 0.0.0.0
+  ip ospf network point-to-point
+  ip ospf authentication key-chain auth_ospf
+  ip ospf authentication algorithm md5
+  ip ospf
+exit
+
+end
+commit
+confirm
+
+
+<div class="warn">
+⚠ <b>ip ospf</b> (без параметров, последней в туннеле) — ВКЛЮЧАЕТ OSPF на интерфейсе. Без неё протокол не активен!<br>
+⚠ <b>ip ospf network point-to-point</b> — без этого тип broadcast, DR/BDR выборы бесконечно.<br>
+⚠ <b>redistribute connected</b> — без этого маршруты к локальным сетям не передаются соседу.<br>
+⚠ <b>key-chain auth_ospf</b> — вводится из (config)#. security key-chain НЕ работает.<br>
+⚠ Аутентификацию ставить на ОБА роутера. При удалении: сначала no algorithm, потом no key-chain.
+</div>
+
+<h3>Проверка (подожди 30 сек)</h3>
+<span class="dev">HQ-RTR или BR-RTR</span>
+<pre>show ip ospf neighbors
+<span class="c"># Ожидаем: State = Full/PtP</span>
+
+show ip route
+<span class="c"># Маршруты O E2 — OSPF работает</span></pre>
+
+<div class="ok">✅ Full/PtP + маршруты O E2 к чужим сетям</div>
+</div>
+
+<!-- ====== 8. BR-SRV ====== -->
+<div class="step">
+<h2><span class="step-num">8</span> BR-SRV</h2>
+<p>IP, sshuser, SSH на порту 2026</p>
+
+<span class="dev">BR-SRV</span>
+<pre>hostnamectl set-hostname br-srv.sirius-exam.org
+exec bash
+
+nmcli con mod "Проводное подключение 1" \
+  ipv4.method manual \
+  ipv4.addresses 192.168.255.2/28 \
+  ipv4.gateway 192.168.255.1 \
+  ipv4.dns "192.168.100.2 77.88.8.7"
+nmcli con up "Проводное подключение 1"
+
+rm -f /etc/resolv.conf
+echo "nameserver 192.168.100.2" > /etc/resolv.conf
+
+ping -c2 192.168.255.1
+ping -c2 8.8.8.8
+
+useradd -m -s /bin/bash -u 2026 -U sshuser
+passwd sshuser
+<span class="c"># P@ssw0rd</span>
+echo "sshuser ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+
+echo "Authorized access only" > /etc/ssh/banner</pre>
+
+<h3>SSH конфиг — через nano</h3>
+<span class="dev">BR-SRV</span>
+<pre>nano /etc/ssh/sshd_config</pre>
+<p>Найди и измени:</p>
+<pre>#Port 22                  →  Port 2026
+#MaxAuthTries 6           →  MaxAuthTries 2
+#Banner none              →  Banner /etc/ssh/banner</pre>
+<p>В конец файла допиши: <code>AllowUsers sshuser</code></p>
+<p>Сохрани: Ctrl+O → Enter → Ctrl+X</p>
+
+<span class="dev">BR-SRV</span>
+<pre><span class="c"># SELinux — вариант 1: semanage</span>
+dnf install policycoreutils-python-utils -y
+semanage port -a -t ssh_port_t -p tcp 2026
+
+<span class="c"># SELinux — вариант 2: отключить навсегда</span>
+<span class="c"># nano /etc/selinux/config → SELINUX=disabled → reboot</span>
+
+systemctl restart sshd
+systemctl enable sshd
+systemctl status sshd</pre>
+</div>
+
+<!-- ====== 9. DNS ====== -->
+<div class="step">
+<h2><span class="step-num">9</span> DNS-сервер (HQ-SRV)</h2>
+<p>BIND, прямая и обратные зоны</p>
+
+<h3>9.1 Установка</h3>
+<span class="dev">HQ-SRV</span>
+<pre>dnf install -y bind bind-utils</pre>
+
+<h3>9.2 /etc/named.conf</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /etc/named.conf</pre>
+<p>Удали всё (Ctrl+K), вставь целиком:</p>
+<pre>options {
+    listen-on port 53 { any; };
+    listen-on-v6 port 53 { none; };
+    directory "/var/named";
+    allow-query { any; };
+    recursion yes;
+    forward first;
+    forwarders { 77.88.8.7; 77.88.8.3; };
+};
+
+zone "sirius-exam.org" {
+    type master;
+    file "master/sirius-exam.org";
+};
+
+zone "100.168.192.in-addr.arpa" {
+    type master;
+    file "master/100.168.192.in-addr.arpa";
+};
+
+zone "200.168.192.in-addr.arpa" {
+    type master;
+    file "master/200.168.192.in-addr.arpa";
+};
+
+zone "255.168.192.in-addr.arpa" {
+    type master;
+    file "master/255.168.192.in-addr.arpa";
+};</pre>
+
+<h3>9.3 Директория + файлы зон</h3>
+<span class="dev">HQ-SRV</span>
+<pre>mkdir -p /var/named/master</pre>
+
+<h3>9.4 Прямая зона</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /var/named/master/sirius-exam.org</pre>
+<pre>$TTL 1D
+@       IN      SOA     hq-srv.sirius-exam.org. admin.sirius-exam.org. (
+                        2025010101 1D 1H 3W 3H )
+        IN      NS      hq-srv.sirius-exam.org.
+
+hq-rtr  IN      A       192.168.100.1
+hq-srv  IN      A       192.168.100.2
+hq-cli  IN      A       192.168.200.2
+br-rtr  IN      A       172.16.2.2
+br-srv  IN      A       192.168.255.2
+docker  IN      A       172.16.2.1
+web     IN      A       172.16.1.1</pre>
+
+<h3>9.5 Обратная зона 192.168.100.x</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /var/named/master/100.168.192.in-addr.arpa</pre>
+<pre>$TTL 1D
+$ORIGIN 100.168.192.in-addr.arpa.
+@       IN      SOA     hq-srv.sirius-exam.org. admin.sirius-exam.org. (
+                        2025010101 1D 1H 3W 3H )
+        IN      NS      hq-srv.sirius-exam.org.
+1       IN      PTR     hq-rtr.sirius-exam.org.
+2       IN      PTR     hq-srv.sirius-exam.org.</pre>
+
+<h3>9.6 Обратная зона 192.168.200.x</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /var/named/master/200.168.192.in-addr.arpa</pre>
+<pre>$TTL 1D
+$ORIGIN 200.168.192.in-addr.arpa.
+@       IN      SOA     hq-srv.sirius-exam.org. admin.sirius-exam.org. (
+                        2025010101 1D 1H 3W 3H )
+        IN      NS      hq-srv.sirius-exam.org.
+2       IN      PTR     hq-cli.sirius-exam.org.</pre>
+
+<h3>9.7 Обратная зона 192.168.255.x</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /var/named/master/255.168.192.in-addr.arpa</pre>
+<pre>$TTL 1D
+$ORIGIN 255.168.192.in-addr.arpa.
+@       IN      SOA     hq-srv.sirius-exam.org. admin.sirius-exam.org. (
+                        2025010101 1D 1H 3W 3H )
+        IN      NS      hq-srv.sirius-exam.org.
+1       IN      PTR     br-rtr.sirius-exam.org.
+2       IN      PTR     br-srv.sirius-exam.org.</pre>
+
+<h3>9.8 Права, проверка, запуск</h3>
+<span class="dev">HQ-SRV</span>
+<pre>chown -R root:named /var/named/master
+chmod 0770 /var/named/master
+chmod 0640 /var/named/master/*
+
+<span class="c"># Проверка (нет вывода = нет ошибок)</span>
+named-checkconf
+
+setenforce 0
+systemctl enable --now named
+systemctl status named</pre>
+
+<h3>9.9 Переключаем DNS на себя</h3>
+<span class="dev">HQ-SRV</span>
+<pre>rm -f /etc/resolv.conf
+echo "nameserver 127.0.0.1" > /etc/resolv.conf</pre>
+
+<h3>9.10 На HQ-CLI — переключаем DNS</h3>
+<span class="dev">HQ-CLI</span>
+<pre>rm -f /etc/resolv.conf
+echo "nameserver 192.168.100.2" > /etc/resolv.conf
+
+nslookup hq-srv.sirius-exam.org
+nslookup ya.ru</pre>
+
+<div class="ok">✅ nslookup hq-srv → 192.168.100.2 · nslookup ya.ru → IP через форвардер</div>
+</div>
+
+<!-- ====== 10. TIMEZONE ====== -->
+<div class="step">
+<h2><span class="step-num">10</span> Часовой пояс</h2>
+
+<h3>Linux (ISP, HQ-SRV, HQ-CLI, BR-SRV)</h3>
+<pre>timedatectl set-timezone Europe/Moscow</pre>
+
+<h3>Eltex ESR (HQ-RTR, BR-RTR)</h3>
+<pre>configure
+clock timezone gmt +3
+end
+commit
+confirm</pre>
+
+<div class="warn">⚠ clock timezone MSK 3 НЕ работает. Только gmt +3 (формат +/-[0-12]).</div>
+</div>
+
+<!-- ====== ФИНАЛЬНАЯ ПРОВЕРКА ====== -->
+<div class="step">
+<h2>✓ Финальная проверка Модуля 1</h2>
+<p>Выполни с HQ-CLI:</p>
+<pre>ping -c2 192.168.100.1        <span class="c"># HQ-RTR</span>
+ping -c2 192.168.100.2        <span class="c"># HQ-SRV</span>
+ping -c2 192.168.255.2        <span class="c"># BR-SRV (через OSPF)</span>
+ping -c2 8.8.8.8              <span class="c"># Интернет</span>
+nslookup hq-srv.sirius-exam.org   <span class="c"># DNS прямой</span>
+nslookup 192.168.100.2            <span class="c"># DNS обратный</span>
+ssh -p 2026 sshuser@192.168.100.2 <span class="c"># SSH на HQ-SRV</span>
+ssh -p 2026 sshuser@192.168.255.2 <span class="c"># SSH на BR-SRV</span></pre>
+<div class="ok">✅ Всё работает — Модуль 1 завершён!</div>
+</div>
+
+<!-- ====== ОШИБКИ ====== -->
+<div class="step">
+<h2>⚠ Частые ошибки и решения</h2>
+
+<h3>NAT на ISP слетел после перезагрузки</h3>
+<pre><span class="c"># Проверяем что iptables-services запущен</span>
+systemctl status iptables
+
+<span class="c"># Если правил нет — восстанавливаем</span>
+iptables -t nat -A POSTROUTING -s 172.16.1.0/28 -o enp7s1 -j MASQUERADE
+iptables -t nat -A POSTROUTING -s 172.16.2.0/28 -o enp7s1 -j MASQUERADE
+iptables-save > /etc/sysconfig/iptables</pre>
+
+<h3>resolv.conf перезаписывается</h3>
+<pre>rm -f /etc/resolv.conf
+echo "nameserver 192.168.100.2" > /etc/resolv.conf</pre>
+
+<h3>SSH не стартует на порту 2026</h3>
+<pre>semanage port -a -t ssh_port_t -p tcp 2026
+systemctl restart sshd
+<span class="c"># Если не помогло:</span>
+setenforce 0 && systemctl restart sshd</pre>
+
+<h3>OSPF не видит соседа</h3>
+<pre><span class="c"># Проверь:</span>
+<span class="c"># 1. ttl 255 в обоих туннелях</span>
+<span class="c"># 2. ip ospf network point-to-point в обоих</span>
+<span class="c"># 3. ip ospf (пустая) в обоих туннелях</span>
+<span class="c"># 4. redistribute connected в обоих router ospf</span>
+<span class="c"># 5. key-string одинаковый на обоих</span></pre>
+
+<h3>HQ-CLI не получает DHCP</h3>
+<pre><span class="c"># На HQ-RTR:</span>
+configure
+ip dhcp-server
+end
+commit
+confirm</pre>
+
+<h3>Eltex: commit не работает</h3>
+<pre><span class="c"># Ты в режиме (config)# — нужен end перед commit:</span>
+end
+commit
+confirm</pre>
+
+<h3>named не стартует</h3>
+<pre>named-checkconf
+chown -R root:named /var/named/master
+setenforce 0
+systemctl restart named</pre>
+</div>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom: 12px;">
+        <div class="logo-icon">
+          <div class="logo-row"><div class="logo-sq sq-red"></div><div class="logo-sq sq-dim"></div></div>
+          <div class="logo-row"><div class="logo-sq sq-dim"></div><div class="logo-sq sq-dim" style="opacity:0.15"></div></div>
+        </div>
+        <div class="logo-text"><span class="red">РЕД</span>ОС</div>
+      </div>
+      <div class="footer-social">
+        <a href="#">VK</a>
+        <a href="#">OK</a>
+        <a href="#">TG</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Продукты</h4>
+      <ul>
+        <li><a href="#">РЕД ОС</a></li>
+        <li><a href="#">Рабочая станция</a></li>
+        <li><a href="#">Сервер</a></li>
+        <li><a href="#">Документация</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Поддержка</h4>
+      <ul>
+        <li><a href="#">Техподдержка</a></li>
+        <li><a href="#">База знаний</a></li>
+        <li><a href="#">Обновления безопасности</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Компания</h4>
+      <ul>
+        <li><a href="#">О компании</a></li>
+        <li><a href="#">Новости</a></li>
+        <li><a href="#">Партнерам</a></li>
+        <li><a href="#">Обучение</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© РЕД СОФТ 2014–2026</span>
+    <div class="footer-contacts">
+      Сайт компании: <a href="https://red-soft.ru">red-soft.ru</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

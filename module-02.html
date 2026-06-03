@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Модуль 2 — Документация</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Roboto',-apple-system,sans-serif;color:#333;background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.header{background:#1b1b1b;padding:0;position:sticky;top:0;z-index:100}
+.header-inner{max-width:1340px;margin:0 auto;padding:0 50px;display:flex;align-items:center;height:72px}
+.logo{display:flex;align-items:center;gap:0;margin-right:auto;flex-shrink:0}
+.logo-icon{display:flex;flex-direction:column;gap:2px;margin-right:6px}
+.logo-row{display:flex;gap:2px}
+.logo-sq{width:13px;height:13px;border-radius:1.5px}
+.sq-red{background:#cc2b24}.sq-dim{background:#cc2b24;opacity:0.35}
+.logo-text{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1}
+.logo-text .red{color:#cc2b24}
+nav{display:flex;gap:0;align-items:center;margin-left:40px}
+nav>a{padding:26px 16px;font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.9);text-transform:uppercase;letter-spacing:0.5px;transition:color 0.15s;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+nav>a:hover{color:#fff}
+nav>a .dd{display:inline-block;width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid rgba(255,255,255,0.45);margin-top:1px}
+.header-search{margin-left:24px;flex-shrink:0;cursor:pointer;opacity:0.55;transition:opacity 0.15s}
+.page-hero{background:#1b1b1b;padding:24px 0 65px;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;right:60px;top:10px;width:220px;height:220px;background-image:radial-gradient(circle,rgba(255,255,255,0.06) 1.2px,transparent 1.2px);background-size:14px 14px;pointer-events:none}
+.page-hero-inner{max-width:1340px;margin:0 auto;padding:0 50px}
+.page-hero .breadcrumbs{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:32px}
+.page-hero .breadcrumbs a{color:rgba(255,255,255,0.45);transition:color 0.2s}
+.page-hero .breadcrumbs a:hover{color:rgba(255,255,255,0.75)}
+.page-hero .breadcrumbs .sep{margin:0 10px;color:rgba(255,255,255,0.25)}
+.page-hero h1{font-size:46px;font-weight:700;color:#fff;line-height:1.15;position:relative}
+.page-hero h1::before{content:'';display:block;width:30px;height:30px;margin-bottom:20px;background:linear-gradient(#cc2b24,#cc2b24) 0 0/11px 11px no-repeat,linear-gradient(#cc2b24,#cc2b24) 14px 0/11px 11px no-repeat,linear-gradient(rgba(255,255,255,0.15),rgba(255,255,255,0.15)) 0 14px/11px 11px no-repeat,linear-gradient(rgba(255,255,255,0.15),rgba(255,255,255,0.15)) 14px 14px/11px 11px no-repeat}
+.page-hero .subtitle{color:rgba(255,255,255,0.5);font-size:15px;margin-top:12px;line-height:1.7}
+.page-hero .tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.page-hero .tag{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.7);padding:4px 14px;border-radius:16px;font-size:12px;font-weight:500}
+.main{max-width:1340px;margin:0 auto;padding:40px 50px 80px}
+.main h1{font-size:28px;margin:30px 0 10px;color:#cc2b24}
+.main h2{font-size:22px;margin:28px 0 8px;color:#333;border-bottom:2px solid #cc2b24;padding-bottom:6px}
+.main h3{font-size:17px;margin:20px 0 6px;color:#555}
+.main p{margin:6px 0 10px;font-size:15px}
+pre{background:#1b1b1b;color:#e0e0e0;padding:14px 16px;border-radius:6px;font-size:13px;line-height:1.7;overflow-x:auto;margin:8px 0 14px;white-space:pre-wrap;word-break:break-all;font-family:'JetBrains Mono',monospace}
+pre .c{color:#888;font-style:italic}
+pre .h{color:#cc2b24;font-weight:600}
+.dev{display:inline-block;background:#cc2b24;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px 4px 0 0;margin-bottom:-2px;font-family:'Roboto',sans-serif}
+.warn{background:#fff3e0;border-left:4px solid #e65100;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#bf360c}
+.info{background:#e3f2fd;border-left:4px solid #1565c0;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#0d47a1}
+.ok{background:#e8f5e9;border-left:4px solid #2e7d32;padding:10px 14px;border-radius:0 6px 6px 0;margin:10px 0;font-size:14px;color:#1b5e20}
+.main table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
+.main th{background:#eee;text-align:left;padding:8px 10px;font-weight:600;border:1px solid #ddd}
+.main td{padding:7px 10px;border:1px solid #ddd}
+code{background:#f0f0f0;padding:1px 4px;border-radius:3px;font-size:13px;color:#cc2b24;font-family:'JetBrains Mono',monospace}
+.step{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:20px 24px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.step-num{display:inline-block;background:#cc2b24;color:#fff;width:32px;height:32px;border-radius:50%;text-align:center;line-height:32px;font-weight:700;font-size:15px;margin-right:8px}
+.skip{background:#cc2b24;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:3px;margin-left:8px}
+hr{border:none;border-top:1px solid #ddd;margin:30px 0}
+.footer{background:#1b1b1b;color:#fff;padding:50px 50px 30px}
+.footer-inner{max-width:1340px;margin:0 auto;display:grid;grid-template-columns:250px 1fr 1fr 1fr;gap:40px}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:32px;height:32px;background:rgba(255,255,255,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;transition:background 0.2s}
+.footer-social a:hover{background:#cc2b24}
+.footer-col h4{font-size:14px;font-weight:500;margin-bottom:14px;color:rgba(255,255,255,0.9)}
+.footer-col ul{list-style:none}.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,0.5);transition:color 0.2s}
+.footer-col ul li a:hover{color:#fff}
+.footer-bottom{max-width:1340px;margin:40px auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(255,255,255,0.4)}
+@media(max-width:900px){.header-inner{padding:0 20px}nav{display:none}.page-hero{padding:20px 0 40px}.page-hero-inner{padding:0 20px}.page-hero h1{font-size:28px}.main{padding:30px 20px}.footer-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <div class="logo-row"><div class="logo-sq sq-red"></div><div class="logo-sq sq-dim"></div></div>
+        <div class="logo-row"><div class="logo-sq sq-dim"></div><div class="logo-sq sq-dim" style="opacity:0.15"></div></div>
+      </div>
+      <div class="logo-text"><span class="red">РЕД</span>ОС</div>
+    </a>
+    <nav>
+      <a>ПРОДУКТЫ <span class="dd"></span></a>
+      <a>ТЕХПОДДЕРЖКА <span class="dd"></span></a>
+      <a>КОНСАЛТИНГ</a>
+      <a>ОБУЧЕНИЕ <span class="dd"></span></a>
+      <a>СОВМЕСТИМОСТЬ</a>
+      <a>ПАРТНЕРАМ <span class="dd"></span></a>
+      <a>КОМПАНИЯ <span class="dd"></span></a>
+    </nav>
+    <svg class="header-search" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumbs">
+      <a href="#">Главная</a><span class="sep">|</span>
+      <a href="#">Продукты</a><span class="sep">|</span>
+      Документация
+    </div>
+    <h1>Модуль 2</h1>
+    <p class="subtitle">Samba · RAID · NFS · NTP · Docker · Apache · Проброс портов · Nginx reverse-proxy · Auth · Яндекс Браузер</p>
+    <div class="tags">
+      <span class="tag">sirius-exam.org</span>
+      <span class="tag">HQ-SRV · BR-SRV · ISP</span>
+      <span class="tag">Eltex ESR</span>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+<h1>Модуль 2 — Службы и сервисы</h1>
+<p>Задания 2 (RAID), 3 (NFS), 4 (NTP) уже выполнены в процессе Модуля 1. Ниже они приведены для справки.</p>
+
+<div class="step">
+<h2>Подключение к серверам с HQ-CLI</h2>
+<p>Модуль 2 удобнее делать через SSH с HQ-CLI (браузер + терминал). Роутеры — только через консоль Proxmox.</p>
+
+<h3>SSH на HQ-SRV</h3>
+<span class="dev">HQ-CLI</span>
+<pre>ssh -p 2026 sshuser@192.168.100.2
+<span class="c"># Баннер: "Authorized access only"</span>
+<span class="c"># Пароль: P@ssw0rd</span>
+<span class="c"># После входа: sudo -i (для root)</span></pre>
+
+<h3>SSH на BR-SRV (через GRE + OSPF)</h3>
+<span class="dev">HQ-CLI</span>
+<pre>ssh -p 2026 sshuser@192.168.255.2
+<span class="c"># Пароль: P@ssw0rd</span>
+<span class="c"># После входа: sudo -i (для root)</span></pre>
+
+<h3>Если DNS настроен — по имени</h3>
+<span class="dev">HQ-CLI</span>
+<pre>ssh -p 2026 sshuser@hq-srv.sirius-exam.org
+ssh -p 2026 sshuser@br-srv.sirius-exam.org</pre>
+
+<h3>ISP, HQ-RTR, BR-RTR</h3>
+<p>Доступ только через <b>консоль Proxmox</b> (вкладка «Консоль» в веб-интерфейсе). SSH с клиента на роутеры и ISP не настроен.</p>
+
+<div class="warn">⚠ Если SSH не подключается:<br>
+• Проверь пинг: <code>ping -c2 192.168.100.2</code><br>
+• Нет пинга до BR-SRV → OSPF или GRE упал, проверь <code>show ip ospf neighbors</code> на HQ-RTR<br>
+• Пинг есть, SSH нет → sshd не запущен или порт другой: <code>ss -tlnp | grep 2026</code> на сервере<br>
+• Connection refused → setenforce 0 и systemctl restart sshd на сервере</div>
+</div>
+
+<hr>
+
+<!-- ====== 1. SAMBA ====== -->
+<div class="step">
+<h2><span class="step-num">1</span> Samba DC (BR-SRV) <span class="skip">НЕОБЯЗАТЕЛЬНО</span></h2>
+<p>Домен sirius-exam.org, 5 пользователей hquser1–5, группа hq, ввод HQ-CLI в домен.</p>
+
+<div class="warn">⚠ Это задание самое объёмное и трудоёмкое. Если времени мало — пропусти и делай в последнюю очередь. Остальные задания дают больше баллов за меньшее время.</div>
+
+<h3>1.1 На HQ-SRV — разрешить зонную передачу</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /etc/named.conf
+
+<span class="c"># Внутри блока options { ... } добавить:</span>
+allow-transfer { 192.168.255.2; };
+
+systemctl restart named</pre>
+
+<h3>1.2 На BR-SRV — SELinux и DNS</h3>
+<span class="dev">BR-SRV</span>
+<pre>setenforce 0
+nano /etc/selinux/config
+<span class="c"># SELINUX=permissive</span>
+
+nmcli con mod "Проводное подключение 1" \
+  ipv4.dns "192.168.100.2 192.168.255.2" \
+  ipv4.dns-search "sirius-exam.org"
+nmcli con up "Проводное подключение 1"
+
+<span class="c"># Отключаем systemd-resolved</span>
+nano /etc/systemd/resolved.conf
+<span class="c"># DNSStubListener=no</span>
+systemctl restart systemd-resolved.service NetworkManager</pre>
+
+<h3>1.3 Kerberos + создание домена</h3>
+<span class="dev">BR-SRV</span>
+<pre>dnf install krb5* -y
+
+mv /etc/samba/smb.conf /etc/samba/smb.conf.bak
+cp /etc/krb5.conf /etc/krb5.conf.bak
+
+nano /etc/krb5.conf</pre>
+<p>Содержимое:</p>
+<pre>[logging]
+ default = FILE:/var/log/krb5libs.log
+
+[libdefaults]
+ dns_lookup_realm = false
+ ticket_lifetime = 24h
+ renew_lifetime = 7d
+ forwardable = true
+ rdns = false
+ default_realm = SIRIUS-EXAM.ORG
+ default_ccache_name = KEYRING:persistent:%{uid}
+
+[realms]
+SIRIUS-EXAM.ORG = {
+ kdc = br-srv.sirius-exam.org
+ admin_server = br-srv.sirius-exam.org
+}
+
+[domain_realm]
+ .sirius-exam.org = SIRIUS-EXAM.ORG
+ sirius-exam.org = SIRIUS-EXAM.ORG</pre>
+
+<span class="dev">BR-SRV</span>
+<pre>nano /etc/krb5.conf.d/crypto-policies</pre>
+<pre>[libdefaults]
+default_tgs_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96 RC4-HMAC DES-CBC-CRC DES3-CBC-SHA1 DES-CBC-MD5
+default_tkt_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96 RC4-HMAC DES-CBC-CRC DES3-CBC-SHA1 DES-CBC-MD5
+preferred_enctypes = aes256-cts-hmac-sha1-96 aes128-cts-hmac-sha1-96 RC4-HMAC DES-CBC-CRC DES3-CBC-SHA1 DES-CBC-MD5</pre>
+
+<span class="dev">BR-SRV</span>
+<pre><span class="c"># Realm: SIRIUS-EXAM.ORG, DNS forwarder: 192.168.100.2</span>
+samba-tool domain provision --use-rfc2307 --interactive
+
+systemctl enable --now samba
+samba-tool domain info 127.0.0.1</pre>
+
+<h3>1.4 Пользователи и группа</h3>
+<span class="dev">BR-SRV</span>
+<pre>samba-tool user add hquser1 P@ssw0rd
+samba-tool user add hquser2 P@ssw0rd
+samba-tool user add hquser3 P@ssw0rd
+samba-tool user add hquser4 P@ssw0rd
+samba-tool user add hquser5 P@ssw0rd
+
+samba-tool group add hq
+samba-tool group addmembers hq hquser1,hquser2,hquser3,hquser4,hquser5
+
+<span class="c"># Проверка</span>
+samba-tool user list
+samba-tool group listmembers hq</pre>
+
+<h3>1.5 Ввод HQ-CLI в домен</h3>
+<span class="dev">HQ-CLI</span>
+<pre>nmcli con mod "Проводное подключение 1" ipv4.dns "192.168.100.2 192.168.255.2"
+nmcli con up "Проводное подключение 1"
+
+join-to-domain
+<span class="c"># Домен: sirius-exam.org, тип 1 (Windows/SAMBA)</span>
+<span class="c"># Имя ПК: hq-cli, Администратор: Administrator</span>
+reboot</pre>
+
+<h3>1.6 Sudo для группы hq (на HQ-CLI после ребута)</h3>
+<span class="dev">HQ-CLI</span>
+<pre>nano /etc/sudoers.d/hq</pre>
+<pre>%hq ALL=(ALL) NOPASSWD:/usr/bin/cat,/usr/bin/grep,/usr/bin/id</pre>
+
+<div class="ok">✅ samba-tool computer list → HQ-CLI в списке</div>
+</div>
+
+<!-- ====== 2. RAID ====== -->
+<div class="step">
+<h2><span class="step-num">2</span> RAID-0 — файловое хранилище (HQ-SRV) <span style="color:#2e7d32;font-size:12px">✓ СДЕЛАНО</span></h2>
+
+<span class="dev">HQ-SRV</span>
+<pre>lsblk
+<span class="c"># sdb и sdc по 1G</span>
+
+mdadm --create --verbose /dev/md0 -l 0 -n 2 /dev/sdb /dev/sdc
+mdadm --detail --scan --verbose >> /etc/mdadm.conf
+mkfs.ext4 /dev/md0
+mkdir /raid
+mount /dev/md0 /raid</pre>
+
+<p>Автомонтирование:</p>
+<span class="dev">HQ-SRV</span>
+<pre>nano /etc/fstab
+<span class="c"># Добавить строку:</span>
+/dev/md0    /raid    ext4    defaults    0    0
+
+mount -av</pre>
+
+<div class="ok">✅ df -h → /dev/md0 2.0G /raid</div>
+</div>
+
+<!-- ====== 3. NFS ====== -->
+<div class="step">
+<h2><span class="step-num">3</span> NFS — сетевая файловая система <span style="color:#2e7d32;font-size:12px">✓ СДЕЛАНО</span></h2>
+
+<h3>Сервер — HQ-SRV</h3>
+<span class="dev">HQ-SRV</span>
+<pre>mkdir /raid/nfs
+chmod -R 777 /raid/nfs
+
+nano /etc/exports
+<span class="c"># Добавить:</span>
+/raid/nfs    192.168.200.0/28(rw,no_root_squash)
+
+systemctl enable --now nfs-server.service
+exportfs -arv</pre>
+
+<h3>Клиент — HQ-CLI</h3>
+<span class="dev">HQ-CLI</span>
+<pre>mkdir /mnt/nfs
+chmod -R 777 /mnt/nfs
+
+nano /etc/fstab
+<span class="c"># Добавить:</span>
+192.168.100.2:/raid/nfs    /mnt/nfs    nfs    auto    0    0
+
+mount -av
+df -h | grep nfs</pre>
+
+<div class="ok">✅ Файлы на HQ-SRV:/raid/nfs видны на HQ-CLI:/mnt/nfs</div>
+</div>
+
+<!-- ====== 4. NTP ====== -->
+<div class="step">
+<h2><span class="step-num">4</span> Chrony NTP — служба времени <span style="color:#2e7d32;font-size:12px">✓ СДЕЛАНО</span></h2>
+
+<h3>Сервер — ISP</h3>
+<span class="dev">ISP</span>
+<pre>nano /etc/chrony.conf
+<span class="c"># Закомментировать все pool/server, вставить:</span>
+server ntp1.vniiftri.ru iburst prefer
+local stratum 5
+allow 0.0.0.0/0
+
+systemctl restart chronyd
+chronyc sources</pre>
+
+<h3>Клиенты — HQ-SRV, HQ-CLI</h3>
+<span class="dev">HQ-SRV / HQ-CLI</span>
+<pre>nano /etc/chrony.conf
+<span class="c"># Закомментировать все pool/server, добавить:</span>
+server 172.16.1.1 iburst prefer
+
+systemctl restart chronyd
+chronyc sources</pre>
+
+<h3>Клиент — BR-SRV</h3>
+<span class="dev">BR-SRV</span>
+<pre>nano /etc/chrony.conf
+<span class="c"># Закомментировать все pool/server, добавить:</span>
+server 172.16.2.1 iburst prefer
+
+systemctl restart chronyd
+chronyc sources</pre>
+
+<h3>Клиент — BR-RTR (Eltex ESR)</h3>
+<span class="dev">BR-RTR</span>
+<pre>configure
+ntp server 172.16.2.1
+  enable
+no ntp broadcast-client enable
+exit
+end
+commit
+confirm
+
+show ntp status</pre>
+
+<div class="ok">✅ chronyc sources → ^* stratum 5 на всех клиентах</div>
+</div>
+
+<!-- ====== 5. DOCKER ====== -->
+<div class="step">
+<h2><span class="step-num">5</span> Docker — веб-приложение (BR-SRV)</h2>
+<p>Контейнеры testapp (порт 8080) + db (MariaDB). Образы из Additional.iso.</p>
+
+<h3>5.1 Запуск Docker</h3>
+<span class="dev">BR-SRV</span>
+<pre>systemctl enable docker --now
+systemctl status docker</pre>
+
+<h3>5.2 Монтирование Additional.iso и загрузка образов</h3>
+<span class="dev">BR-SRV</span>
+<pre>lsblk
+<span class="c"># Ищем sr0 — CD-ROM</span>
+mount /dev/sr0 /mnt/
+ls /mnt/docker/
+
+<span class="c"># Загружаем образы из iso</span>
+docker load < /mnt/docker/site_latest.tar
+docker load < /mnt/docker/mariadb_latest.tar
+
+<span class="c"># Проверяем имена загруженных образов</span>
+docker image ls
+<span class="c"># Запиши точные имена — подставишь в yaml!</span></pre>
+
+<div class="warn">⚠ После docker load имена образов могут отличаться от файлов. Обязательно проверь <code>docker image ls</code> и подставь реальные имена (REPOSITORY:TAG) в yaml.</div>
+
+<h3>5.3 Docker Compose файл</h3>
+<span class="dev">BR-SRV</span>
+<pre>nano /root/web.yaml</pre>
+<pre>services:
+  testapp:
+    container_name: tespapp
+    image: site:latest
+    restart: always
+    ports:
+      - "8080:8000"
+    environment:
+      DB_HOST: "192.168.255.2"
+      DB_PORT: "3306"
+      DB_NAME: testdb
+      DB_USER: test
+      DB_PASS: P@ssw0rd
+      DB_TYPE: maria
+    depends_on:
+      - db
+
+  db:
+    container_name: db
+    image: mariadb:latest
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      DB_USER: test
+      DB_PASS: P@ssw0rd
+      DB_NAME: testdb
+      MARIADB_ROOT_PASSWORD: P@ssw0rd</pre>
+
+<div class="warn">⚠ container_name: <b>tespapp</b> — это НЕ опечатка! В задании написано именно tespapp, так и оставляй.</div>
+<div class="info">ℹ image: site:latest и mariadb:latest — замени на реальные имена из <code>docker image ls</code> если они отличаются.</div>
+
+<h3>5.4 Запуск контейнеров</h3>
+<span class="dev">BR-SRV</span>
+<pre>docker-compose -f /root/web.yaml up -d
+
+docker ps
+<span class="c"># Ожидаем: tespapp и db со статусом Up</span>
+<span class="c"># Если tespapp перезапускается — база ещё не создана</span></pre>
+
+<h3>5.5 Создание базы данных</h3>
+<span class="dev">BR-SRV</span>
+<pre>docker exec -it db mysql -u root -p
+<span class="c"># Пароль: P@ssw0rd</span></pre>
+<pre><span class="c">-- SQL внутри MariaDB:</span>
+CREATE DATABASE testdb;
+CREATE USER 'test'@'%' IDENTIFIED BY 'P@ssw0rd';
+GRANT ALL PRIVILEGES ON testdb.* TO 'test'@'%';
+FLUSH PRIVILEGES;
+SHOW DATABASES;
+\q</pre>
+
+<span class="dev">BR-SRV</span>
+<pre><span class="c"># Перезапускаем — теперь testapp подключится к базе</span>
+docker-compose -f /root/web.yaml stop
+docker-compose -f /root/web.yaml up -d
+
+docker ps
+<span class="c"># Оба Up</span></pre>
+
+<div class="ok">✅ На HQ-CLI в браузере: http://192.168.255.2:8080 → веб-приложение</div>
+</div>
+
+<!-- ====== 6. APACHE ====== -->
+<div class="step">
+<h2><span class="step-num">6</span> Веб-приложение Apache + MariaDB (HQ-SRV)</h2>
+<p>Файлы с Additional.iso: index.php, images/, dump.sql</p>
+
+<h3>6.1 SELinux</h3>
+<span class="dev">HQ-SRV</span>
+<pre>setenforce 0
+nano /etc/selinux/config
+<span class="c"># SELINUX=permissive</span></pre>
+
+<h3>6.2 Запуск Apache и MariaDB</h3>
+<span class="dev">HQ-SRV</span>
+<pre>systemctl enable httpd --now
+systemctl enable mariadb --now</pre>
+
+<h3>6.3 Настройка MariaDB</h3>
+<span class="dev">HQ-SRV</span>
+<pre>mysql_secure_installation
+<span class="c"># Enter (пустой пароль root)</span>
+<span class="c"># unix_socket auth → n</span>
+<span class="c"># Change root password → Y → P@ssw0rd</span>
+<span class="c"># Remove anonymous → Y</span>
+<span class="c"># Disallow root remote → Y</span>
+<span class="c"># Remove test db → Y</span>
+<span class="c"># Reload → Y</span></pre>
+
+<h3>6.4 Монтирование Additional.iso</h3>
+<span class="dev">HQ-SRV</span>
+<pre>mount /dev/sr0 /mnt/
+ls /mnt/web/</pre>
+
+<h3>6.5 Создание БД, пользователя, импорт данных</h3>
+<span class="dev">HQ-SRV</span>
+<pre>mysql -u root -p
+<span class="c"># P@ssw0rd</span></pre>
+<pre>CREATE DATABASE webdb;
+CREATE USER 'web'@'%' IDENTIFIED BY 'P@ssw0rd';
+GRANT ALL PRIVILEGES ON webdb.* TO 'web'@'%';
+FLUSH PRIVILEGES;
+quit;</pre>
+
+<span class="dev">HQ-SRV</span>
+<pre><span class="c"># Импорт дампа</span>
+mysql webdb < /mnt/web/dump.sql</pre>
+
+<h3>6.6 Копирование файлов веб-приложения</h3>
+<span class="dev">HQ-SRV</span>
+<pre><span class="c"># Копируем index.php и директорию images</span>
+cp /mnt/web/index.php /var/www/html/
+cp /mnt/web/logo.png /var/www/html/</pre>
+
+<div class="warn">⚠ По заданию копируем именно index.php и директорию images — не logo.png!</div>
+
+<h3>6.7 Редактирование index.php — подключение к БД</h3>
+<span class="dev">HQ-SRV</span>
+<pre>nano /var/www/html/index.php</pre>
+<p>Найди переменные подключения и задай:</p>
+<pre>$servername = "localhost";
+$username = "web";
+$password = "P@ssw0rd";
+$dbname = "webdb";</pre>
+
+<h3>6.8 Перезапуск</h3>
+<span class="dev">HQ-SRV</span>
+<pre>systemctl restart httpd
+
+<span class="c"># Если firewall включён:</span>
+firewall-cmd --permanent --add-service=http
+firewall-cmd --reload</pre>
+
+<div class="ok">✅ На HQ-CLI в браузере: http://192.168.100.2 → «База данных сотрудников»</div>
+</div>
+
+<!-- ====== 7. ПРОБРОС ПОРТОВ ====== -->
+<div class="step">
+<h2><span class="step-num">7</span> Проброс портов (DNAT)</h2>
+<p>HQ-RTR: 8080→HQ-SRV:80, 2026→HQ-SRV:2026 · BR-RTR: 8080→BR-SRV:8080, 2026→BR-SRV:2026</p>
+
+<h3>7.1 HQ-RTR</h3>
+<span class="dev">HQ-RTR</span>
+<pre>configure
+
+nat destination
+  pool HQ_SRV_WEB
+    ip address-range 192.168.100.2
+  exit
+
+  ruleset DNAT_HQ
+    from zone UNTRUST
+
+    rule 1
+      match destination-port 8080
+      match protocol tcp
+      action destination-nat pool HQ_SRV_WEB port 80
+      enable
+    exit
+
+    rule 2
+      match destination-port 2026
+      match protocol tcp
+      action destination-nat pool HQ_SRV_WEB port 2026
+      enable
+    exit
+  exit
+exit
+
+end
+commit
+confirm</pre>
+
+<div class="info">ℹ Если синтаксис nat destination не принимает — попробуй альтернативу через <code>ip dnat</code>:
+<pre>configure
+ip dnat
+  rule 1
+    external-port 8080
+    internal-address 192.168.100.2
+    internal-port 80
+    protocol tcp
+    enable
+  exit
+  rule 2
+    external-port 2026
+    internal-address 192.168.100.2
+    internal-port 2026
+    protocol tcp
+    enable
+  exit
+exit
+end
+commit
+confirm</pre></div>
+
+<h3>7.2 BR-RTR</h3>
+<span class="dev">BR-RTR</span>
+<pre>configure
+
+nat destination
+  pool BR_SRV
+    ip address-range 192.168.255.2
+  exit
+
+  ruleset DNAT_BR
+    from zone UNTRUST
+
+    rule 1
+      match destination-port 8080
+      match protocol tcp
+      action destination-nat pool BR_SRV port 8080
+      enable
+    exit
+
+    rule 2
+      match destination-port 2026
+      match protocol tcp
+      action destination-nat pool BR_SRV port 2026
+      enable
+    exit
+  exit
+exit
+
+end
+commit
+confirm</pre>
+
+<h3>7.3 Проверка</h3>
+<pre><span class="c"># С ISP — SSH через HQ-RTR</span>
+ssh sshuser@172.16.1.2 -p 2026
+
+<span class="c"># С ISP — SSH через BR-RTR</span>
+ssh sshuser@172.16.2.2 -p 2026
+
+<span class="c"># Из браузера HQ-CLI:</span>
+<span class="c"># http://172.16.1.2:8080 → Apache на HQ-SRV</span>
+<span class="c"># http://172.16.2.2:8080 → Docker testapp на BR-SRV</span></pre>
+</div>
+
+<!-- ====== 8. NGINX ====== -->
+<div class="step">
+<h2><span class="step-num">8</span> Nginx reverse-proxy (ISP)</h2>
+<p>web.sirius-exam.org → HQ-SRV · docker.sirius-exam.org → BR-SRV testapp</p>
+
+<h3>8.1 SELinux и запуск</h3>
+<span class="dev">ISP</span>
+<pre>setenforce 0
+nano /etc/selinux/config
+<span class="c"># SELINUX=permissive</span>
+
+systemctl enable --now nginx</pre>
+
+<h3>8.2 Настройка виртуальных хостов</h3>
+<span class="dev">ISP</span>
+<pre>nano /etc/nginx/nginx.conf</pre>
+<p>Перед последней <code>}</code> (внутри блока <code>http { }</code>) добавь два блока server:</p>
+<pre>    server {
+        listen 80;
+        server_name web.sirius-exam.org;
+
+        location / {
+            proxy_pass http://172.16.1.2:8080;
+        }
+    }
+
+    server {
+        listen 80;
+        server_name docker.sirius-exam.org;
+
+        location / {
+            proxy_pass http://172.16.2.2:8080;
+        }
+    }</pre>
+
+<div class="warn">⚠ Блоки server должны быть ВНУТРИ http { }, перед последней закрывающей скобкой!</div>
+
+<span class="dev">ISP</span>
+<pre>nginx -t
+<span class="c"># syntax is ok, test is successful</span>
+systemctl restart nginx</pre>
+
+<h3>8.3 /etc/hosts на HQ-CLI для тестирования</h3>
+<span class="dev">HQ-CLI</span>
+<pre>nano /etc/hosts
+<span class="c"># Добавить в конец:</span>
+172.16.1.1    web.sirius-exam.org
+172.16.2.1    docker.sirius-exam.org</pre>
+
+<div class="ok">✅ На HQ-CLI:<br>
+http://web.sirius-exam.org → Apache с HQ-SRV<br>
+http://docker.sirius-exam.org → testapp с BR-SRV</div>
+</div>
+
+<!-- ====== 9. AUTH ====== -->
+<div class="step">
+<h2><span class="step-num">9</span> Web-based аутентификация (ISP)</h2>
+<p>Логин WEB / P@ssw0rd, файл /etc/nginx/.htpasswd</p>
+
+<h3>9.1 Создание файла паролей</h3>
+<span class="dev">ISP</span>
+<pre>htpasswd -c /etc/nginx/.htpasswd WEB
+<span class="c"># Вводим пароль: P@ssw0rd (дважды)</span>
+
+cat /etc/nginx/.htpasswd
+<span class="c"># WEB:$apr1$...</span></pre>
+
+<div class="info">ℹ Если htpasswd не найден: <code>dnf install httpd-tools -y</code></div>
+
+<h3>9.2 Добавление auth в nginx</h3>
+<span class="dev">ISP</span>
+<pre>nano /etc/nginx/nginx.conf</pre>
+<p>Находим блок server для web.sirius-exam.org и добавляем auth_basic внутрь location:</p>
+<pre>    server {
+        listen 80;
+        server_name web.sirius-exam.org;
+
+        location / {
+            proxy_pass http://172.16.1.2:8080;
+            auth_basic "Restricted area";
+            auth_basic_user_file /etc/nginx/.htpasswd;
+        }
+    }</pre>
+
+<span class="dev">ISP</span>
+<pre>nginx -t
+systemctl restart nginx</pre>
+
+<div class="ok">✅ http://web.sirius-exam.org → окно входа → WEB / P@ssw0rd → сайт</div>
+</div>
+
+<!-- ====== 10. YANDEX ====== -->
+<div class="step">
+<h2><span class="step-num">10</span> Яндекс Браузер (HQ-CLI)</h2>
+
+<span class="dev">HQ-CLI</span>
+<pre>dnf install yandex-browser-stable -y
+
+<span class="c"># Запуск: Меню → Интернет → Yandex Browser</span>
+<span class="c"># Или из терминала:</span>
+yandex-browser-stable &</pre>
+</div>
+
+<!-- ====== ОШИБКИ ====== -->
+<div class="step">
+<h2>⚠ Частые ошибки Модуля 2</h2>
+
+<h3>RAID не создаётся — not enough devices</h3>
+<pre>wipefs -a /dev/sdb
+wipefs -a /dev/sdc
+<span class="c"># Повторить mdadm --create</span></pre>
+
+<h3>NFS: Connection timed out на HQ-CLI</h3>
+<pre><span class="c"># На HQ-SRV:</span>
+systemctl status nfs-server
+firewall-cmd --permanent --add-service=nfs
+firewall-cmd --permanent --add-service=rpcbind
+firewall-cmd --permanent --add-service=mountd
+firewall-cmd --reload</pre>
+
+<h3>Docker: testapp перезапускается</h3>
+<pre>docker logs tespapp
+<span class="c"># Скорее всего база не создана — см. шаг 5.5</span>
+docker exec -it db mysql -u root -p
+SHOW DATABASES;
+<span class="c"># Если testdb нет — создать</span></pre>
+
+<h3>Apache: 403 Forbidden</h3>
+<pre>chmod 644 /var/www/html/index.php
+chown apache:apache /var/www/html/index.php
+setenforce 0
+systemctl restart httpd
+tail -50 /var/log/httpd/error_log</pre>
+
+<h3>nginx -t: unknown directive "server"</h3>
+<pre><span class="c"># Блоки server добавлены ЗА пределами http { }</span>
+<span class="c"># Правильно: перед последней } внутри http { }</span>
+tail -30 /etc/nginx/nginx.conf</pre>
+
+<h3>mysql webdb < dump.sql: Unknown database</h3>
+<pre><span class="c"># Сначала создать базу:</span>
+mysql -u root -p -e "CREATE DATABASE webdb;"
+<span class="c"># Потом импорт:</span>
+mysql -u root -p webdb < /mnt/web/dump.sql</pre>
+
+<h3>NAT на ISP слетел после перезагрузки</h3>
+<pre>bash /etc/rc.d/rc.local
+iptables -t nat -L -v -n</pre>
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom:12px">
+        <div class="logo-icon">
+          <div class="logo-row"><div class="logo-sq sq-red"></div><div class="logo-sq sq-dim"></div></div>
+          <div class="logo-row"><div class="logo-sq sq-dim"></div><div class="logo-sq sq-dim" style="opacity:0.15"></div></div>
+        </div>
+        <div class="logo-text"><span class="red">РЕД</span>ОС</div>
+      </div>
+      <div class="footer-social"><a href="#">VK</a><a href="#">OK</a><a href="#">TG</a></div>
+    </div>
+    <div class="footer-col"><h4>Продукты</h4><ul><li><a href="#">РЕД ОС</a></li><li><a href="#">Рабочая станция</a></li><li><a href="#">Сервер</a></li><li><a href="#">Документация</a></li></ul></div>
+    <div class="footer-col"><h4>Поддержка</h4><ul><li><a href="#">Техподдержка</a></li><li><a href="#">База знаний</a></li><li><a href="#">Обновления безопасности</a></li></ul></div>
+    <div class="footer-col"><h4>Компания</h4><ul><li><a href="#">О компании</a></li><li><a href="#">Новости</a></li><li><a href="#">Партнерам</a></li><li><a href="#">Обучение</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© РЕД СОФТ 2014–2026</span><div>Сайт компании: <a href="https://red-soft.ru" style="color:rgba(255,255,255,0.6)">red-soft.ru</a></div></div>
+</footer>
+
+</body>
+</html>

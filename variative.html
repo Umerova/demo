@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вариативная часть — Nextcloud</title>
+<style>
+:root{--red:#cc1f1a;--bg:#fff;--sidebar-bg:#f7f7f7;--border:#e0e0e0;--text:#1a1a1a;--text-muted:#666;--code-bg:#1e1e1e;--code-text:#d4d4d4;--note-bg:#fff8e1;--note-border:#f9a825;--tip-bg:#e8f5e9;--tip-border:#388e3c;--warn-bg:#fff3e0;--warn-border:#e65100;--mod1:#1565c0;--mod2:#6a1b9a;--mod3:#2e7d32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.65;font-size:15px}
+.topnav{background:#111;color:#fff;display:flex;align-items:center;padding:0 28px;height:56px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.4);gap:32px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo-squares{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.logo-sq{width:10px;height:10px;background:var(--red);border-radius:1px}
+.logo-sq.dark{background:#7a0f0c}
+.logo-text{font-weight:700;font-size:17px;letter-spacing:1px}
+.topnav-links{display:flex;gap:24px}
+.topnav-links a{color:#ccc;text-decoration:none;font-size:13px}
+.topnav-links a:hover{color:#fff}
+.breadcrumb{background:#1a1a1a;color:#aaa;font-size:12px;padding:10px 28px;display:flex;gap:6px;align-items:center}
+.breadcrumb a{color:#bbb;text-decoration:none}
+.breadcrumb .sep{color:#555}
+.hero{background:linear-gradient(135deg,#0d1b2a 0%,#1b263b 60%,#2a0a09 100%);color:#fff;padding:52px 28px 48px}
+.hero h1{font-size:34px;font-weight:700;margin-bottom:10px}
+.hero p{color:#aaa;font-size:15px;max-width:660px}
+.hero-meta{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap}
+.badge{background:rgba(204,31,26,.2);border:1px solid rgba(204,31,26,.4);color:#ff8a80;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.badge.blue{background:rgba(21,101,192,.2);border-color:rgba(21,101,192,.4);color:#90caf9}
+.badge.purple{background:rgba(106,27,154,.2);border-color:rgba(106,27,154,.4);color:#ce93d8}
+.badge.green{background:rgba(46,125,50,.2);border-color:rgba(46,125,50,.4);color:#a5d6a7}
+.layout{display:flex}
+.sidebar{width:260px;flex-shrink:0;background:var(--sidebar-bg);border-right:1px solid var(--border);padding:24px 0;position:sticky;top:56px;max-height:calc(100vh - 56px);overflow-y:auto}
+.sidebar-title{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--text-muted);padding:0 20px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sidebar-group{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 20px 4px;color:#999}
+.sidebar a{display:block;padding:7px 20px;color:var(--text-muted);text-decoration:none;font-size:13px;border-left:3px solid transparent;transition:all .15s;line-height:1.4}
+.sidebar a:hover{color:var(--red);background:rgba(204,31,26,.05);border-left-color:var(--red)}
+.sidebar a.m1:hover{color:var(--mod1);background:rgba(21,101,192,.05);border-left-color:var(--mod1)}
+.sidebar a.m2:hover{color:var(--mod2);background:rgba(106,27,154,.05);border-left-color:var(--mod2)}
+.sidebar a.m3:hover{color:var(--mod3);background:rgba(46,125,50,.05);border-left-color:var(--mod3)}
+.sidebar-num{display:inline-block;width:22px;color:var(--red);font-weight:700;font-size:12px}
+.content{flex:1;padding:40px 52px 80px;max-width:960px}
+.section{margin-bottom:64px;border-bottom:1px solid var(--border);padding-bottom:32px}
+.section:last-child{border-bottom:none}
+.section-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.section-num{color:#fff;width:36px;height:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;margin-top:4px}
+.num-m1{background:var(--mod1)}.num-m2{background:var(--mod2)}.num-m3{background:var(--mod3)}.num-err{background:#c62828;font-size:18px}
+.section-title{font-size:22px;font-weight:700;color:#111;line-height:1.3}
+.section-subtitle{font-size:13px;color:var(--text-muted);margin-top:4px}
+h3{font-size:17px;font-weight:700;color:#222;margin:28px 0 12px;padding-left:12px;border-left:3px solid var(--red)}
+h4{font-size:14px;font-weight:700;color:#444;margin:16px 0 8px}
+p{margin-bottom:12px}
+pre{background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:18px 20px;overflow-x:auto;margin:14px 0;font-family:'Cascadia Code','Consolas','Monaco',monospace;font-size:13.5px;line-height:1.6}
+pre .comment{color:#6a9955}
+code{background:#f0f0f0;color:#c7254e;padding:2px 6px;border-radius:4px;font-family:'Cascadia Code','Consolas',monospace;font-size:13px}
+pre code{background:none;color:inherit;padding:0}
+.note,.tip,.warn,.task-box{border-radius:6px;padding:14px 18px;margin:16px 0;font-size:14px;line-height:1.55}
+.note{background:var(--note-bg);border-left:4px solid var(--note-border)}
+.tip{background:var(--tip-bg);border-left:4px solid var(--tip-border)}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn-border)}
+.task-box{background:#f3f4f6;border-left:4px solid #555;font-style:italic;color:#333}
+.box-title{font-weight:700;font-style:normal;display:block;margin-bottom:4px}
+.preinstalled{background:#e3f2fd;border-left:4px solid #1976d2;border-radius:6px;padding:10px 16px;margin:10px 0;font-size:13.5px;color:#1565c0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px}
+th{background:#1a1a1a;color:#fff;padding:10px 14px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+tr:nth-child(even) td{background:#fafafa}
+td code{background:none;color:var(--red);padding:0;font-weight:600}
+.steps{counter-reset:step;list-style:none;padding:0;margin:14px 0}
+.steps li{counter-increment:step;padding:10px 0 10px 42px;position:relative;border-bottom:1px solid #f0f0f0;font-size:14px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:10px;width:26px;height:26px;background:var(--red);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.steps li:last-child{border-bottom:none}
+.checklist{list-style:none;padding:0;margin:12px 0}
+.checklist li{padding:6px 0 6px 30px;position:relative;font-size:14px;border-bottom:1px solid #f5f5f5}
+.checklist li::before{content:"☐";position:absolute;left:0;color:var(--red);font-size:16px}
+.checklist li:last-child{border-bottom:none}
+.toc-progress{height:2px;background:var(--red);position:fixed;top:56px;left:0;transition:width .1s;z-index:99}
+.error-row{border:1px solid var(--border);border-radius:8px;padding:16px;margin-bottom:14px}
+.error-title{font-weight:700;color:var(--red);margin-bottom:6px;font-size:14px}
+.error-cause{color:#555;font-size:13px;margin-bottom:8px}
+.perm-table td:nth-child(3){font-family:monospace;font-weight:700;color:var(--mod2)}
+</style>
+</head>
+<body>
+<div class="toc-progress" id="progress"></div>
+<nav class="topnav">
+  <a href="#" class="logo"><div class="logo-squares"><div class="logo-sq"></div><div class="logo-sq dark"></div><div class="logo-sq dark"></div><div class="logo-sq"></div></div><span class="logo-text">РЕД ОС</span></a>
+  <div class="topnav-links"><a href="#">← Модуль 1</a><a href="#">← Модуль 2</a><a href="#">Вариативная часть</a></div>
+</nav>
+<div class="breadcrumb"><a href="#">Главная</a><span class="sep">›</span><a href="#">09.02.06-1-2026</a><span class="sep">›</span><span>Вариативная часть</span></div>
+<div class="hero">
+  <h1>Вариативная часть</h1>
+  <p>Контейнерная инфраструктура Nextcloud, управление пользователями и правами, проверка работоспособности и безопасности.</p>
+  <div class="hero-meta"><span class="badge blue">Модуль 1 — Nextcloud Docker</span><span class="badge purple">Модуль 2 — Пользователи и права</span><span class="badge green">Модуль 3 — Проверки</span></div>
+</div>
+<div class="layout">
+<aside class="sidebar">
+  <div class="sidebar-title">Содержание</div>
+  <div class="sidebar-group">Модуль 1 — BR-SRV</div>
+  <a href="#m1-docker" class="m1"><span class="sidebar-num">1.1</span> Docker + Nextcloud</a>
+  <a href="#m1-ssl" class="m1"><span class="sidebar-num">1.2</span> SSL-сертификат</a>
+  <a href="#m1-nginx" class="m1"><span class="sidebar-num">1.3</span> Nginx reverse proxy</a>
+  <a href="#m1-check" class="m1"><span class="sidebar-num">1.4</span> Проверка</a>
+  <div class="sidebar-group">Модуль 2 — HQ-CLI</div>
+  <a href="#m2-groups" class="m2"><span class="sidebar-num">2.1</span> Группы и пользователи</a>
+  <a href="#m2-dirs" class="m2"><span class="sidebar-num">2.2</span> Каталоги и права</a>
+  <a href="#m2-ip" class="m2"><span class="sidebar-num">2.3</span> IP BR-SRV</a>
+  <div class="sidebar-group">Модуль 3 — Проверки</div>
+  <a href="#m3-nextcloud" class="m3"><span class="sidebar-num">3.1</span> Nextcloud HTTPS</a>
+  <a href="#m3-perms" class="m3"><span class="sidebar-num">3.2</span> Проверка прав</a>
+  <a href="#m3-logs" class="m3"><span class="sidebar-num">3.3</span> Логи nginx</a>
+  <a href="#m3-hsts" class="m3"><span class="sidebar-num">3.4</span> HSTS curl</a>
+  <a href="#errors"><span class="sidebar-num">⚠</span> Ошибки</a>
+</aside>
+<main class="content">
+
+<!-- МОДУЛЬ 1 HEADER -->
+<div style="background:linear-gradient(90deg,#e3f2fd,#fff);border-left:4px solid var(--mod1);border-radius:8px;padding:18px 24px;margin-bottom:32px;">
+  <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mod1);margin-bottom:6px;">Модуль 1</div>
+  <div style="font-size:20px;font-weight:700;color:#0d47a1;">Выполнение работ по проектированию контейнерной инфраструктуры</div>
+  <div style="color:#666;margin-top:4px;font-size:14px;">Машина: <strong>BR-SRV</strong> (192.168.255.2) · ОС: РЕД ОС сервер</div>
+</div>
+
+<!-- *** ДОБАВЛЕНО: предупреждение о конфликте портов *** -->
+<div class="warn">
+  <span class="box-title">⚠ Конфликт порта 8080 с testapp (Модуль 2)!</span>
+  И testapp (задание 5 Модуля 2), и Nextcloud используют порт 8080 на BR-SRV. Одновременно они НЕ запустятся. Перед запуском Nextcloud остановите testapp:<br><br>
+  <code>docker-compose -f /root/web.yaml down</code>
+</div>
+
+<!-- 1.1 Docker -->
+<div class="section" id="m1-docker">
+  <div class="section-header"><div class="section-num num-m1">1.1</div><div><div class="section-title">Развёртывание Nextcloud в Docker</div><div class="section-subtitle">BR-SRV — MySQL + Nextcloud, рабочий каталог /opt/nextcloud</div></div></div>
+  <div class="task-box"><span class="box-title">Задание</span>Установить Docker и Docker Compose, создать /opt/nextcloud, разработать docker-compose.yml с двумя сервисами: MySQL и Nextcloud. Настроить volumes. Запустить контейнеры.</div>
+  <div class="preinstalled">📦 Пакеты docker-ce, docker-ce-cli, docker-compose уже предустановлены.</div>
+  <h3>Запуск Docker</h3>
+  <pre><span class="comment"># Запускаем Docker и добавляем в автозагрузку</span>
+systemctl enable docker --now
+systemctl status docker</pre>
+  <h3>Загрузка образов</h3>
+  <pre><span class="comment"># Из интернета</span>
+docker pull nextcloud:latest
+docker pull mysql:8.0
+
+<span class="comment"># Или из tar-архивов</span>
+docker load < /root/nextcloud_latest.tar
+docker load < /root/mysql_8.0.tar
+
+docker image ls</pre>
+  <h3>Создание рабочего каталога</h3>
+  <pre>mkdir -p /opt/nextcloud/nextcloud_data
+mkdir -p /opt/nextcloud/mysql_data
+cd /opt/nextcloud</pre>
+  <h3>Создание docker-compose.yml</h3>
+  <pre>nano /opt/nextcloud/docker-compose.yml</pre>
+  <pre>version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: nextcloud_db
+    restart: always
+    volumes:
+      - /opt/nextcloud/mysql_data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: P@ssw0rd
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: P@ssw0rd
+    command: --default-authentication-plugin=mysql_native_password
+
+  app:
+    image: nextcloud:latest
+    container_name: nextcloud_app
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - /opt/nextcloud/nextcloud_data:/var/www/html
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: nextcloud
+      MYSQL_PASSWORD: P@ssw0rd
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: P@ssw0rd
+    depends_on:
+      - db</pre>
+  <h3>Запуск контейнеров</h3>
+  <pre>cd /opt/nextcloud
+docker-compose up -d
+docker ps</pre>
+  <div class="tip"><span class="box-title">✅ Первичная проверка</span><code>curl -I http://localhost:8080</code> → HTTP/1.1 200 OK или 302. Nextcloud инициализируется 1–2 мин.</div>
+</div>
+
+<!-- 1.2 SSL -->
+<div class="section" id="m1-ssl">
+  <div class="section-header"><div class="section-num num-m1">1.2</div><div><div class="section-title">Самоподписанный SSL-сертификат</div><div class="section-subtitle">BR-SRV — openssl, сертификат для nginx</div></div></div>
+  <h3>Генерация сертификата</h3>
+  <pre>mkdir -p /etc/nginx/ssl
+
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout /etc/nginx/ssl/nextcloud.key \
+  -out /etc/nginx/ssl/nextcloud.crt \
+  -subj "/C=RU/ST=Moscow/L=Moscow/O=sirius-exam/CN=br-srv.sirius-exam.org"
+
+chmod 600 /etc/nginx/ssl/nextcloud.key
+ls -la /etc/nginx/ssl/</pre>
+</div>
+
+<!-- 1.3 Nginx -->
+<div class="section" id="m1-nginx">
+  <div class="section-header"><div class="section-num num-m1">1.3</div><div><div class="section-title">Настройка Nginx как обратного прокси</div><div class="section-subtitle">BR-SRV — HTTPS → Nextcloud:8080, X-Real-IP, HSTS</div></div></div>
+
+  <!-- *** ДОБАВЛЕНО: SELinux *** -->
+  <h3>SELinux — переводим в permissive</h3>
+  <pre><span class="comment"># Без этого nginx НЕ стартует на РЕД ОС!</span>
+setenforce 0
+nano /etc/selinux/config
+<span class="comment"># SELINUX=permissive</span></pre>
+
+  <h3>Создание конфигурации</h3>
+  <pre>mkdir -p /etc/nginx/sites-available
+mkdir -p /etc/nginx/sites-enabled
+nano /etc/nginx/sites-available/nextcloud.conf</pre>
+  <pre>server {
+    listen 80;
+    server_name _;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name _;
+
+    ssl_certificate     /etc/nginx/ssl/nextcloud.crt;
+    ssl_certificate_key /etc/nginx/ssl/nextcloud.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        client_max_body_size 512M;
+    }
+}</pre>
+  <h3>Символическая ссылка</h3>
+  <pre>ln -s /etc/nginx/sites-available/nextcloud.conf /etc/nginx/sites-enabled/nextcloud.conf</pre>
+  <h3>Подключение sites-enabled в nginx.conf</h3>
+  <pre>nano /etc/nginx/nginx.conf
+<span class="comment"># Внутри блока http { } добавить:</span>
+include /etc/nginx/sites-enabled/*.conf;</pre>
+
+  <!-- *** ДОБАВЛЕНО: конфликт с дефолтным server *** -->
+  <div class="warn">
+    <span class="box-title">⚠ Конфликт с дефолтным server-блоком!</span>
+    Основной nginx.conf уже содержит блок <code>server { listen 80; }</code>. Наш конфиг тоже слушает 80 и 443.<br>
+    Нужно <strong>закомментировать</strong> дефолтный server-блок в nginx.conf, иначе редирект HTTP→HTTPS не сработает.<br>
+    В nano: найди блок <code>server {</code> и поставь <code>#</code> перед каждой его строкой до закрывающей <code>}</code>.
+  </div>
+
+  <h3>Проверка и запуск</h3>
+  <pre>nginx -t
+systemctl enable --now nginx
+systemctl restart nginx
+
+<span class="comment"># Открытие портов</span>
+firewall-cmd --permanent --add-service=https
+firewall-cmd --permanent --add-service=http
+firewall-cmd --reload</pre>
+</div>
+
+<!-- 1.4 Check -->
+<div class="section" id="m1-check">
+  <div class="section-header"><div class="section-num num-m1">1.4</div><div><div class="section-title">Проверка работы Nextcloud</div><div class="section-subtitle">BR-SRV — https://127.0.0.1</div></div></div>
+  <pre>curl -k -I https://127.0.0.1
+<span class="comment"># HTTP/1.1 200 OK</span>
+
+curl -k -I https://127.0.0.1 | grep -i strict
+<span class="comment"># Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</span>
+
+docker ps
+<span class="comment"># nextcloud_db и nextcloud_app — Up</span></pre>
+  <div class="tip"><span class="box-title">✅ Итог Модуля 1</span>Два Docker-контейнера. Nginx на 443 с SSL. HSTS. Данные в /opt/nextcloud/.</div>
+</div>
+
+<!-- МОДУЛЬ 2 HEADER -->
+<div style="background:linear-gradient(90deg,#f3e5f5,#fff);border-left:4px solid var(--mod2);border-radius:8px;padding:18px 24px;margin-bottom:32px;margin-top:16px;">
+  <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mod2);margin-bottom:6px;">Модуль 2</div>
+  <div style="font-size:20px;font-weight:700;color:#4a148c;">Организация администрирования службы облачного хранения</div>
+  <div style="color:#666;margin-top:4px;font-size:14px;">Машина: <strong>HQ-CLI</strong> (192.168.200.x) · ОС: РЕД ОС Рабочая станция</div>
+</div>
+
+<!-- 2.1 Groups -->
+<div class="section" id="m2-groups">
+  <div class="section-header"><div class="section-num num-m2">2.1</div><div><div class="section-title">Создание групп и пользователей</div><div class="section-subtitle">HQ-CLI — 3 группы, 5 пользователей</div></div></div>
+  <div class="task-box"><span class="box-title">Задание</span>Группы Work, Job, labor. User1,User2→Work; User3,User4→Job; User5→labor.</div>
+  <h3>Создание групп</h3>
+  <pre>groupadd Work
+groupadd Job
+groupadd labor</pre>
+  <h3>Создание пользователей</h3>
+  <pre>useradd -m -s /bin/bash -G Work User1
+useradd -m -s /bin/bash -G Work User2
+useradd -m -s /bin/bash -G Job User3
+useradd -m -s /bin/bash -G Job User4
+useradd -m -s /bin/bash -G labor User5
+
+echo "User1:P@ssw0rd" | chpasswd
+echo "User2:P@ssw0rd" | chpasswd
+echo "User3:P@ssw0rd" | chpasswd
+echo "User4:P@ssw0rd" | chpasswd
+echo "User5:P@ssw0rd" | chpasswd</pre>
+  <h3>Проверка</h3>
+  <pre>for u in User1 User2 User3 User4 User5; do echo "$u:"; id $u; echo; done</pre>
+</div>
+
+<!-- 2.2 Dirs -->
+<div class="section" id="m2-dirs">
+  <div class="section-header"><div class="section-num num-m2">2.2</div><div><div class="section-title">Каталоги и права</div><div class="section-subtitle">/home/Folder/work_shared (770) и job_readonly (750)</div></div></div>
+  <pre>mkdir -p /home/Folder/work_shared
+mkdir -p /home/Folder/job_readonly
+
+chown root:Work /home/Folder/work_shared
+chmod 770 /home/Folder/work_shared
+
+chown root:Job /home/Folder/job_readonly
+chmod 750 /home/Folder/job_readonly
+
+ls -la /home/Folder/
+<span class="comment"># drwxrwx--- root Work  work_shared</span>
+<span class="comment"># drwxr-x--- root Job   job_readonly</span></pre>
+  <table>
+    <tr><th>Каталог</th><th>Права</th><th>Смысл</th></tr>
+    <tr><td><code>work_shared</code></td><td>770</td><td>root и Work — полный доступ. Остальные — нет.</td></tr>
+    <tr><td><code>job_readonly</code></td><td>750</td><td>root — полный. Job — только чтение. Остальные — нет.</td></tr>
+  </table>
+</div>
+
+<!-- 2.3 IP -->
+<div class="section" id="m2-ip">
+  <div class="section-header"><div class="section-num num-m2">2.3</div><div><div class="section-title">Фиксация IP-адреса BR-SRV</div><div class="section-subtitle">Сервер 1 = BR-SRV = 192.168.255.2</div></div></div>
+  <pre>ping -c 3 192.168.255.2
+curl -k https://192.168.255.2 -I</pre>
+  <div class="note"><span class="box-title">📌 Для отчёта</span>BR-SRV — IP: <strong>192.168.255.2</strong>, Nextcloud: <strong>https://192.168.255.2</strong>, порт контейнера: <strong>8080</strong></div>
+</div>
+
+<!-- МОДУЛЬ 3 HEADER -->
+<div style="background:linear-gradient(90deg,#e8f5e9,#fff);border-left:4px solid var(--mod3);border-radius:8px;padding:18px 24px;margin-bottom:32px;margin-top:16px;">
+  <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mod3);margin-bottom:6px;">Модуль 3</div>
+  <div style="font-size:20px;font-weight:700;color:#1b5e20;">Эксплуатация объектов службы облачного хранения</div>
+  <div style="color:#666;margin-top:4px;font-size:14px;">Машина: <strong>HQ-CLI</strong> (браузер, curl) + проверки на BR-SRV</div>
+</div>
+
+<!-- 3.1 -->
+<div class="section" id="m3-nextcloud">
+  <div class="section-header"><div class="section-num num-m3">3.1</div><div><div class="section-title">Проверка Nextcloud через браузер</div><div class="section-subtitle">HQ-CLI — https://192.168.255.2</div></div></div>
+  <ol class="steps">
+    <li>Открыть браузер на HQ-CLI</li>
+    <li>Перейти на <code>https://192.168.255.2</code></li>
+    <li>Подтвердить самоподписанный сертификат: «Дополнительно» → «Перейти на сайт»</li>
+    <li>Должна открыться страница Nextcloud (установка или вход)</li>
+  </ol>
+</div>
+
+<!-- 3.2 -->
+<div class="section" id="m3-perms">
+  <div class="section-header"><div class="section-num num-m3">3.2</div><div><div class="section-title">Проверка прав доступа</div><div class="section-subtitle">User1 (Work), User3 (Job), User5 (labor)</div></div></div>
+  <h3>User1 — создание и удаление в work_shared</h3>
+  <pre>su - User1
+touch /home/Folder/work_shared/test.txt   <span class="comment"># OK</span>
+rm /home/Folder/work_shared/test.txt      <span class="comment"># OK</span>
+exit</pre>
+  <h3>User3 — чтение без записи в job_readonly</h3>
+  <pre><span class="comment"># Сначала от root:</span>
+echo "test" > /home/Folder/job_readonly/readme.txt
+
+su - User3
+cat /home/Folder/job_readonly/readme.txt   <span class="comment"># OK — читает</span>
+touch /home/Folder/job_readonly/test.txt   <span class="comment"># Permission denied</span>
+exit</pre>
+  <h3>User5 — нет доступа к обоим</h3>
+  <pre>su - User5
+ls /home/Folder/work_shared/    <span class="comment"># Permission denied</span>
+ls /home/Folder/job_readonly/   <span class="comment"># Permission denied</span>
+exit</pre>
+  <div class="tip"><span class="box-title">✅ Таблица прав</span>
+    <table><tr><th>Пользователь</th><th>Группа</th><th>work_shared</th><th>job_readonly</th></tr>
+    <tr><td>User1, User2</td><td>Work</td><td>✅ rw</td><td>❌</td></tr>
+    <tr><td>User3, User4</td><td>Job</td><td>❌</td><td>✅ r</td></tr>
+    <tr><td>User5</td><td>labor</td><td>❌</td><td>❌</td></tr></table>
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="section" id="m3-logs">
+  <div class="section-header"><div class="section-num num-m3">3.3</div><div><div class="section-title">Логи nginx на BR-SRV</div><div class="section-subtitle">Убедиться что IP HQ-CLI появляется</div></div></div>
+  <h3>На BR-SRV — мониторинг</h3>
+  <pre>ssh sshuser@192.168.255.2 -p 2026
+tail -f /var/log/nginx/access.log</pre>
+  <h3>На HQ-CLI — запрос</h3>
+  <pre>curl -k https://192.168.255.2</pre>
+  <h3>В логах должно появиться</h3>
+  <pre><span class="comment"># 192.168.200.x - - [01/Jun/2026:...] "GET / HTTP/1.1" 200 ...</span></pre>
+</div>
+
+<!-- 3.4 -->
+<div class="section" id="m3-hsts">
+  <div class="section-header"><div class="section-num num-m3">3.4</div><div><div class="section-title">Проверка HSTS через curl</div><div class="section-subtitle">Strict-Transport-Security</div></div></div>
+  <pre>curl -k -I https://192.168.255.2 2>/dev/null | grep -i strict-transport
+<span class="comment"># Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</span></pre>
+  <div class="tip"><span class="box-title">✅ Чеклист Модуля 3</span>
+    <ul class="checklist">
+      <li>Nextcloud по HTTPS в браузере</li>
+      <li>Сертификат подтверждён</li>
+      <li>User1 создаёт/удаляет в work_shared</li>
+      <li>User3 читает job_readonly, не пишет</li>
+      <li>User5 нет доступа</li>
+      <li>IP HQ-CLI в логах nginx</li>
+      <li>HSTS заголовок в curl</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ERRORS -->
+<div class="section" id="errors">
+  <div class="section-header"><div class="section-num num-err">⚠</div><div><div class="section-title">Ошибки и решения</div></div></div>
+
+  <div class="error-row"><div class="error-title">❌ Cannot connect to Docker daemon</div><div class="error-cause">Docker не запущен.</div><pre>systemctl start docker</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ nextcloud_app: Can't connect to MySQL</div><div class="error-cause">MySQL ещё не готов.</div><pre>docker restart nextcloud_app
+<span class="comment"># Или полный перезапуск:</span>
+cd /opt/nextcloud && docker-compose down && docker-compose up -d</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ nginx -t: no such file (sites-enabled)</div><div class="error-cause">Нет директории или include в nginx.conf.</div><pre>mkdir -p /etc/nginx/sites-available /etc/nginx/sites-enabled
+<span class="comment"># Добавить в http{} блок nginx.conf:</span>
+<span class="comment"># include /etc/nginx/sites-enabled/*.conf;</span></pre></div>
+
+  <div class="error-row"><div class="error-title">❌ SSL certificate problem: self-signed</div><div class="error-cause">Забыли -k в curl.</div><pre>curl -k -I https://192.168.255.2</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ HSTS не появляется</div><div class="error-cause">add_header не в конфиге или nginx не перезапущен.</div><pre>grep -i strict /etc/nginx/sites-available/nextcloud.conf
+systemctl restart nginx</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ Permission denied для User1</div><div class="error-cause">Нет в группе Work.</div><pre>id User1
+usermod -aG Work User1
+su - User1</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ 502 Bad Gateway</div><div class="error-cause">Контейнер не запущен.</div><pre>docker ps
+ss -tlnp | grep 8080
+docker logs nextcloud_app --tail 30</pre></div>
+
+  <div class="error-row"><div class="error-title">❌ Nextcloud показывает установку вместо входа</div><div class="error-cause">Volume содержит старые данные.</div><pre>cd /opt/nextcloud
+docker-compose down -v
+rm -rf nextcloud_data/* mysql_data/*
+docker-compose up -d</pre></div>
+</div>
+
+</main>
+</div>
+<script>
+window.addEventListener('scroll',()=>{const d=document.documentElement;const p=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight)*100;document.getElementById('progress').style.width=p+'%'});
+</script>
+</body>
+</html>
